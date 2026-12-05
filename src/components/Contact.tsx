@@ -10,58 +10,49 @@ const Contact = () => {
           <div className="contact-box">
             <h4>Email</h4>
             <p>
-              <a href="mailto:example@mail.com" data-cursor="disable">
-                example@mail.com
+              <a href="mailto:akhilbeeraka598@gmail.com" data-cursor="disable">
+                akhilbeeraka598@gmail.com
               </a>
             </p>
             <h4>Phone</h4>
             <p>
-              <a href="tel:+9199999999" data-cursor="disable">
-                +91 99999 99999
+              <a href="tel:+916305995762" data-cursor="disable">
+                +91 6305995762
               </a>
             </p>
           </div>
           <div className="contact-box">
-            <h4>Social</h4>
+            <h4>Social &amp; Profile</h4>
             <a
-              href="https://github.com"
+              href="https://www.linkedin.com/in/akhil-kumar-061559304"
               target="_blank"
+              rel="noreferrer"
               data-cursor="disable"
               className="contact-social"
             >
-              Github <MdArrowOutward />
+              LinkedIn <MdArrowOutward />
             </a>
             <a
-              href="https://www.linkedin.com"
-              target="_blank"
+              href="mailto:akhilbeeraka598@gmail.com"
               data-cursor="disable"
               className="contact-social"
             >
-              Linkedin <MdArrowOutward />
+              Email <MdArrowOutward />
             </a>
             <a
-              href="https://x.com"
-              target="_blank"
+              href="tel:+916305995762"
               data-cursor="disable"
               className="contact-social"
             >
-              Twitter <MdArrowOutward />
-            </a>
-            <a
-              href="https://www.instagram.com"
-              target="_blank"
-              data-cursor="disable"
-              className="contact-social"
-            >
-              Instagram <MdArrowOutward />
+              Call <MdArrowOutward />
             </a>
           </div>
           <div className="contact-box">
             <h2>
-              Designed and Developed <br /> by <span>Moncy Yohannan</span>
+              DevOps Portfolio of <br /> <span>Akhil Kumar Beeraka</span>
             </h2>
             <h5>
-              <MdCopyright /> 2024
+              <MdCopyright /> 2026
             </h5>
           </div>
         </div>

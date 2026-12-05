@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { useRef, useMemo, useState, useEffect } from "react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Environment } from "@react-three/drei";
 import { EffectComposer, N8AO } from "@react-three/postprocessing";
@@ -11,18 +12,50 @@ import {
   RapierRigidBody,
 } from "@react-three/rapier";
 
-const textureLoader = new THREE.TextureLoader();
-const imageUrls = [
-  "/images/react2.webp",
-  "/images/next2.webp",
-  "/images/node2.webp",
-  "/images/express.webp",
-  "/images/mongo.webp",
-  "/images/mysql.webp",
-  "/images/typescript.webp",
-  "/images/javascript.webp",
+const techBadges = [
+  { label: "AWS", accent: "#ff9900" },
+  { label: "EKS", accent: "#7c3aed" },
+  { label: "Terraform", accent: "#623ce4" },
+  { label: "Docker", accent: "#0db7ed" },
+  { label: "Helm", accent: "#277a9f" },
+  { label: "Argo CD", accent: "#ef7b4d" },
+  { label: "GitHub Actions", accent: "#2088ff" },
+  { label: "Prometheus", accent: "#e6522c" },
+  { label: "Grafana", accent: "#f46800" },
+  { label: "SonarQube", accent: "#4e9bcd" },
+  { label: "Trivy", accent: "#1904da" },
+  { label: "Python", accent: "#3776ab" },
 ];
-const textures = imageUrls.map((url) => textureLoader.load(url));
+
+function createTechTexture(label: string, accent: string): THREE.CanvasTexture {
+  const canvas = document.createElement("canvas");
+  canvas.width = 512;
+  canvas.height = 512;
+  const ctx = canvas.getContext("2d")!;
+
+  const grad = ctx.createRadialGradient(256, 256, 30, 256, 256, 256);
+  grad.addColorStop(0, accent);
+  grad.addColorStop(1, "#120c1d");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 512, 512);
+
+  ctx.strokeStyle = "rgba(255,255,255,0.28)";
+  ctx.lineWidth = 8;
+  ctx.beginPath();
+  ctx.arc(256, 256, 210, 0, Math.PI * 2);
+  ctx.stroke();
+
+  ctx.fillStyle = "#ffffff";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  const fontSize = label.length > 10 ? 44 : label.length > 6 ? 54 : 72;
+  ctx.font = `700 ${fontSize}px Geist, Inter, sans-serif`;
+  ctx.fillText(label, 256, 256);
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.needsUpdate = true;
+  return texture;
+}
 
 const sphereGeometry = new THREE.SphereGeometry(1, 28, 28);
 
@@ -147,23 +180,24 @@ const TechStack = () => {
       });
     });
     window.addEventListener("scroll", handleScroll);
+    ScrollTrigger.refresh();
     return () => {
       window.removeEventListener("scroll", handleScroll);
     };
   }, []);
   const materials = useMemo(() => {
-    return textures.map(
-      (texture) =>
-        new THREE.MeshPhysicalMaterial({
-          map: texture,
-          emissive: "#ffffff",
-          emissiveMap: texture,
-          emissiveIntensity: 0.3,
-          metalness: 0.5,
-          roughness: 1,
-          clearcoat: 0.1,
-        })
-    );
+    return techBadges.map(({ label, accent }) => {
+      const texture = createTechTexture(label, accent);
+      return new THREE.MeshPhysicalMaterial({
+        map: texture,
+        emissive: "#ffffff",
+        emissiveMap: texture,
+        emissiveIntensity: 0.3,
+        metalness: 0.5,
+        roughness: 1,
+        clearcoat: 0.1,
+      });
+    });
   }, []);
 
   return (

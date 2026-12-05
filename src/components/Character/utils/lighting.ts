@@ -13,6 +13,16 @@ const setLighting = (scene: THREE.Scene) => {
   directionalLight.shadow.camera.far = 50;
   scene.add(directionalLight);
 
+  // Soft front key light to illuminate face, cap, and shirt clearly
+  const frontKeyLight = new THREE.DirectionalLight(0xfff4ea, 0);
+  frontKeyLight.position.set(0.6, 4.5, 6.0);
+  scene.add(frontKeyLight);
+
+  // Subtle pink/magenta right-side rim highlight matching reference
+  const rightRimLight = new THREE.DirectionalLight(0xff77dd, 0);
+  rightRimLight.position.set(5.0, 3.0, -2.0);
+  scene.add(rightRimLight);
+
   const pointLight = new THREE.PointLight(0xc2a4ff, 0, 100, 3);
   pointLight.position.set(3, 12, 4);
   pointLight.castShadow = true;
@@ -38,12 +48,22 @@ const setLighting = (scene: THREE.Scene) => {
   const ease = "power2.inOut";
   function turnOnLights() {
     gsap.to(scene, {
-      environmentIntensity: 0.64,
+      environmentIntensity: 0.72,
       duration: duration,
       ease: ease,
     });
     gsap.to(directionalLight, {
       intensity: 1,
+      duration: duration,
+      ease: ease,
+    });
+    gsap.to(frontKeyLight, {
+      intensity: 1.55,
+      duration: duration,
+      ease: ease,
+    });
+    gsap.to(rightRimLight, {
+      intensity: 1.15,
       duration: duration,
       ease: ease,
     });
